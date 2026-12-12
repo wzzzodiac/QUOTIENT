@@ -61,19 +61,17 @@
   }
   function renderModal() {
     const views = {
-      plans: `<div class="modal-eyebrow">MATHEMATICS AS A SERVICE</div>
-        <h2 class="modal-title" id="modal-title">Your answer.<br>Our ransom.</h2>
-        <p class="modal-lead">${state.attempts > 1 ? 'Still cheaper than ignorance. Allegedly.' : 'Choose your financial mistake.'}</p>
+      plans: `<h2 class="modal-title" id="modal-title">Choose a plan</h2>
         <div class="plans">
-          <section class="plan"><h3 class="plan-name">Single answer</h3><div class="plan-price">€80</div><span class="plan-period">per result</span><p class="plan-description">One answer. No mercy.</p><button class="secondary" data-plan="single">Choose single ↗</button></section>
-          <section class="plan featured"><span class="plan-tag">CFO APPROVED</span><h3 class="plan-name">Unlimited</h3><div class="plan-price">€999</div><span class="plan-period">per month</span><p class="plan-description">Generational debt. But decimals.</p><button class="primary" data-plan="premium">Choose unlimited ↗</button></section>
+          <section class="plan"><h3 class="plan-name">Single answer</h3><div class="plan-price">€80</div><span class="plan-period">per result</span><button class="secondary" data-plan="single">Choose single ↗</button></section>
+          <section class="plan featured"><h3 class="plan-name">Unlimited</h3><div class="plan-price">€999</div><span class="plan-period">per month</span><button class="primary" data-plan="premium">Choose unlimited ↗</button></section>
         </div><div class="modal-secondary"><button class="text-button" data-code>Have a code? ↗</button></div>`,
-      checkout: `<div class="modal-eyebrow">SIMULATED CHECKOUT</div><h2 class="modal-title" id="modal-title">Last rites.<br>For your wallet.</h2>
-        <div class="fake-card"><div class="fake-card-top"><span>DIGNITY CARD</span><span>∅</span></div><div class="fake-card-main">We accept poor decisions.</div><small>Fictional payment method</small></div>
+      checkout: `<h2 class="modal-title" id="modal-title">Simulated checkout</h2>
+        <div class="fake-card"><div class="fake-card-top"><span>DIGNITY CARD</span><span>∅</span></div><small>Fictional payment method</small></div>
         <div class="receipt-line"><span>${state.plan === 'premium' ? 'Unlimited / month' : 'Single answer'}</span><s>€${state.plan === 'premium' ? '999' : '80'}</s></div><div class="receipt-line total"><span>Actual charge</span><span>€0.00</span></div>
         <button class="primary full-width" id="simulate">Simulate payment · €0 ↗</button><div class="modal-secondary"><button class="text-button" id="back-plans">Back to plans</button></div>`,
-      receipt: `<div class="modal-eyebrow">FICTIONAL RECEIPT</div><h2 class="modal-title" id="modal-title">You survived capitalism.</h2><div class="receipt-hero">€0.00</div><p class="receipt-copy">Nothing charged. Use this code to unlock:</p><p class="stamp">${TrollState.SECRET}</p><button class="primary full-width" data-code>Enter code ↗</button>`,
-      code: `<div class="modal-eyebrow">UNLOCK</div><h2 class="modal-title" id="modal-title">Opt out of capitalism.</h2><form class="code-form" id="unlock-form"><label for="unlock-code">Secret code</label><input id="unlock-code" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Three words. Zero euros." aria-describedby="code-error code-hint"><p class="code-error" id="code-error" role="alert"></p><button class="primary full-width" type="submit">Unlock ↗</button><p class="hint" id="code-hint">Hint: ${TrollState.SECRET}. Security was extra.</p></form>`
+      receipt: `<h2 class="modal-title" id="modal-title">Simulated receipt</h2><div class="receipt-hero">€0.00</div><p class="receipt-copy">Your unlock code</p><p class="stamp">${TrollState.SECRET}</p><button class="primary full-width" data-code>Enter code ↗</button>`,
+      code: `<h2 class="modal-title" id="modal-title">Unlock calculator</h2><form class="code-form" id="unlock-form"><label for="unlock-code">Secret code</label><input id="unlock-code" type="text" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="code-error code-hint"><p class="code-error" id="code-error" role="alert"></p><button class="primary full-width" type="submit">Unlock ↗</button><p class="hint" id="code-hint">Hint: ${TrollState.SECRET}</p></form>`
     };
     $('modal-content').innerHTML = views[state.modal];
     dialog.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () => dispatch({ type: 'SELECT_PLAN', plan: button.dataset.plan })));

@@ -20,7 +20,7 @@
       case 'CODE': return { ...state, modal: 'code', error: '' };
       case 'UNLOCK': return action.code.trim().replace(/\s+/g, ' ').toUpperCase() === SECRET
         ? { ...state, unlocked: true, modal: null, error: '' }
-        : { ...state, error: 'Wrong code. Greed wins again.' };
+        : { ...state, error: 'Wrong code.' };
       case 'LOCK': return { ...initial(), expression: state.expression, angle: state.angle };
       case 'SELECT_PLAN': return { ...state, plan: action.plan === 'premium' ? 'premium' : 'single', modal: 'checkout', error: '' };
       case 'SIMULATE': return { ...state, modal: 'receipt', receipt: { charged: 0, plan: state.plan }, error: '' };
